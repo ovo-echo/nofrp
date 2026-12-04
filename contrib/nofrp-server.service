@@ -1,0 +1,26 @@
+[Unit]
+Description=NoFRP public server (transparent IPv4 tunnel)
+Documentation=file:/usr/local/share/doc/nofrp/docs/architecture.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/nofrp_server --config /etc/nofrp/server.conf
+ExecStopPost=-/usr/local/bin/nofrp_server --config /etc/nofrp/server.conf --cleanup
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=15
+# nofrp_server needs netfilter/TUN access and writes a few forwarding sysctls
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/run/nofrp /run/netns
+NoNewPrivileges=no
+
+[Install]
+WantedBy=multi-user.target

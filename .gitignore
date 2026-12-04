@@ -1,0 +1,9 @@
+*.o
+*.d
+nofrp_server
+nofrp_client
+tests/unit/test_units
+tests/integration/tools/bench
+run/
+tests/results/
+core
